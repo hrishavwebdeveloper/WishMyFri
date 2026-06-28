@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Birthday Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent-start: #fb7185;
+            --accent-end: #f472b6;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color); color: var(--text-main);
+            display: flex; justify-content: center; align-items: center;
+            overflow-y: auto; /* Allows scrolling if memories are many */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Screens --- */
+        #gift-screen, #surprise-screen, #memories-screen {
+            text-align: center; width: 85%; max-width: 400px;
+            display: none; /* Hidden by default */
+        }
+        #gift-screen { display: block; cursor: pointer; }
+        
+        /* --- Elements --- */
+        .gift-icon { font-size: 7rem; margin-bottom: 1rem; animation: pulse 2s infinite; }
+        .image-card {
+            width: 100%; padding-top: 100%; border-radius: 24px;
+            background-image: url('1.jpeg');
+            background-size: cover; background-position: center;
+            
+        }
+
+        /* --- Gallery Grid --- */
+        .gallery-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 15px; margin-bottom: 2rem;
+        }
+        .gallery-grid img { 
+            width: 100%; border-radius: 15px; 
+            aspect-ratio: 1/1; object-fit: cover;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            border: none; padding: 15px 30px; border-radius: 50px;
+            color: white; font-weight: 600; cursor: pointer;
+            margin: 8px 0; width: 100%; transition: transform 0.2s;
+        }
+        .btn-secondary { background: #334155; }
+        .btn:active { transform: scale(0.95); }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .fade-in { animation: fadeIn 0.5s forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas" style="position: fixed; top:0; left:0; pointer-events: none; z-index: 5;"></canvas>
+
+    <div id="gift-screen" onclick="showScreen('surprise-screen')">
+        <div class="gift-icon">🎁</div>
+        <p>TAP TO OPEN</p>
+    </div>
+
+    <div id="surprise-screen">
+        <div class="image-card"></div>
+        <h1>Happy<br>Birthday!</h1>
+        <button class="btn" onclick="celebrateParty()">CELEBRATE 🎉</button>
+        <button class="btn btn-secondary" onclick="showScreen('memories-screen')">VIEW MEMORIES 📸</button>
+    </div>
+
+    <div id="memories-screen">
+        <h2>Our Memories</h2>
+        <div class="gallery-grid">
+            <img src="0.jpeg" alt="Memory">
+            <img src="1.jpeg" alt="Memory">
+            <img src="2.jpeg" alt="Memory">
+            <img src="3.jpeg" alt="Memory">
+        </div>
+        <button class="btn btn-secondary" onclick="showScreen('surprise-screen')">BACK</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function showScreen(id) {
+            document.getElementById('gift-screen').style.display = 'none';
+            document.getElementById('surprise-screen').style.display = 'none';
+            document.getElementById('memories-screen').style.display = 'none';
+            const screen = document.getElementById(id);
+            screen.style.display = 'block';
+            screen.classList.add('fade-in');
+        }
+
+        function celebrateParty() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        }
+    </script>
+</body>
+</html>
